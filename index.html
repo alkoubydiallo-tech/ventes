@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Documents commerciaux</title>
+<meta name="theme-color" content="#1F4E79">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Ventes">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icone-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+  html, body { margin: 0; height: 100%; background: #1F4E79; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+  iframe { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; background: #f2f5f9; }
+  #attente, #horsligne { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+                         color: #fff; text-align: center; padding: 24px; gap: 14px; }
+  #horsligne { display: none; background: #1F4E79; }
+  #attente img { width: 96px; border-radius: 20px; }
+  button { font-size: 16px; padding: 12px 22px; border: 0; border-radius: 8px; background: #fff; color: #1F4E79; font-weight: bold; }
+</style>
+</head>
+<body>
+<div id="attente"><img src="icone-192.png" alt=""><div>Chargement…</div></div>
+<div id="horsligne">
+  <div style="font-size:20px;font-weight:bold">Pas de connexion Internet</div>
+  <div>L'application a besoin d'Internet pour enregistrer les documents et les paiements.</div>
+  <button onclick="location.reload()">Réessayer</button>
+</div>
+<script>
+  // https://script.google.com/macros/s/AKfycbxZyLn9YGsja2r8ckY9I7LWJd4AAC1HhMBr0H4wEv9eyJWCr5IRyzAZ66H2UVGSxSLo/exec;
+
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
+
+  function demarrer() {
+  
+    if (!navigator.onLine) { document.getElementById('horsligne').style.display = 'flex'; return; }
+    // Un QR code d'étiquette ouvert dans l'application garde la référence (?ref=...)
+    var ref = new URLSearchParams(location.search).get('ref');
+    var f = document.createElement('iframe');
+    f.src = URL_APPLICATION + (ref ? '?ref=' + encodeURIComponent(ref) : '');
+    f.allow = 'camera; clipboard-write';
+    f.title = 'Établir le document commercial';
+    f.onload = function () { document.getElementById('attente').style.display = 'none'; };
+    document.body.appendChild(f);
+  }
+  window.addEventListener('online', function () { location.reload(); });
+  demarrer();
+</script>
+</body>
+</html>

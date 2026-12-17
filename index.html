@@ -30,12 +30,12 @@
   <button onclick="location.reload()">Réessayer</button>
 </div>
 <script>
-  // https://script.google.com/macros/s/AKfycbxZyLn9YGsja2r8ckY9I7LWJd4AAC1HhMBr0H4wEv9eyJWCr5IRyzAZ66H2UVGSxSLo/exec;
+  // ⚠️ À REMPLACER : l'adresse de déploiement de l'application web (Déployer > Gérer les déploiements > URL, se termine par /exec)
+  var URL_APPLICATION = 'https://script.google.com/macros/s/AKfycbxZyLn9YGsja2r8ckY9I7LWJd4AAC1HhMBr0H4wEv9eyJWCr5IRyzAZ66H2UVGSxSLo/exec';
 
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
 
   function demarrer() {
-  
     if (!navigator.onLine) { document.getElementById('horsligne').style.display = 'flex'; return; }
     // Un QR code d'étiquette ouvert dans l'application garde la référence (?ref=...)
     var ref = new URLSearchParams(location.search).get('ref');

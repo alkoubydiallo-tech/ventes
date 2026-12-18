@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Documents commerciaux</title>
+<title>IHM Gestion</title>
 <meta name="theme-color" content="#1F4E79">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Ventes">
+<meta name="apple-mobile-web-app-title" content="IHM Gestion">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icone-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -42,7 +42,7 @@
     var f = document.createElement('iframe');
     f.src = URL_APPLICATION + (ref ? '?ref=' + encodeURIComponent(ref) : '');
     f.allow = 'camera; clipboard-write';
-    f.title = 'Établir le document commercial';
+    f.title = 'IHM Gestion';
     f.onload = function () { document.getElementById('attente').style.display = 'none'; };
     document.body.appendChild(f);
   }

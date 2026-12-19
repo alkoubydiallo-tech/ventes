@@ -1,6 +1,6 @@
 // Garde en mémoire l'écran d'accueil de l'application (icônes, page d'ouverture).
 // Les documents, clients et paiements passent toujours par Internet : rien n'est stocké sur le téléphone.
-const VERSION = 'ihm-gestion-v3';
+const VERSION = 'ihm-marwane-v1';
 const FICHIERS = ['./', './index.html', './manifest.webmanifest', './icone-192.png', './icone-512.png', './apple-touch-icon.png', './icone-maskable-512.png'];
 
 self.addEventListener('install', e => {
